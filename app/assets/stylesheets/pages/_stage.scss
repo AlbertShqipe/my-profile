@@ -20,7 +20,7 @@
 }
 
 .stage {
-  padding-top: 72px;
+  padding-top: calc(72px + env(safe-area-inset-top, 0px));
 }
 
 .stage-eyebrow {
@@ -85,6 +85,11 @@
 
   .is-scrolled & .logo-dark-spot-academic {
     background-color: #1a1a1a;
+
+    // The bar is solid there (see .site-nav)
+    @media (max-width: 1100px) {
+      background-color: $ink;
+    }
   }
 
   // A smaller hop than the hero logo so it stays inside the bar

@@ -180,11 +180,11 @@ body.nav-open {
 .site-nav {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 1000;
+  z-index: 1200; // above everything else, toasts (1100) included
   display: flex;
   align-items: center;
   gap: 2rem;
-  height: $nav-height;
+  height: calc(#{$nav-height} + env(safe-area-inset-top, 0px)); // the bar grows with the notch
   padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   padding-top: env(safe-area-inset-top, 0px);
   color: #fff;
@@ -309,6 +309,15 @@ body.nav-open {
   }
 
   @media (max-width: $bp-menu) {
+    // Solid, without backdrop-filter: the filter would make the bar the containing
+    // block of the fixed menu, which would then only fill the bar, not the screen
+    &.is-scrolled,
+    &.is-open {
+      background: $ink;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
     &__toggle {
       display: block;
     }
@@ -538,7 +547,7 @@ body.nav-open {
       place-items: center;
       height: 54svh;
       min-height: 340px;
-      padding: $nav-height 0 4.5rem;
+      padding: calc(#{$nav-height} + env(safe-area-inset-top, 0px)) 0 4.5rem;
 
       .intro-logo {
         position: static;
@@ -689,7 +698,7 @@ body.nav-open {
 
 .section {
   padding-block: clamp(4.5rem, 10vw, 8rem);
-  scroll-margin-top: $nav-height - 8px;
+  scroll-margin-top: calc(#{$nav-height - 8px} + env(safe-area-inset-top, 0px));
 
   &--light { background: $paper; }
   &--muted { background: $paper-soft; }

@@ -58,7 +58,7 @@
     <% end %>
   </ul>
 
-  <dialog class="lightbox" data-lightbox-target="dialog" data-action="click->lightbox#backdrop keydown->lightbox#key">
+  <dialog class="lightbox" data-lightbox-target="dialog" data-action="click->lightbox#backdrop keydown->lightbox#key close->lightbox#unlock touchstart->lightbox#touchStart:passive touchend->lightbox#touchEnd:passive touchcancel->lightbox#touchCancel:passive">
     <img data-lightbox-target="view" alt="">
     <button type="button" class="lightbox__btn lightbox__btn--close" data-action="lightbox#close" aria-label="<%= t("stage.media.close") %>"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     <button type="button" class="lightbox__btn lightbox__btn--prev" data-action="lightbox#prev" aria-label="<%= t("stage.media.prev") %>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
