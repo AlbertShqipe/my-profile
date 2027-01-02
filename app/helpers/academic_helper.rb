@@ -40,7 +40,7 @@ module AcademicHelper
   AN_AUDITION_CLIENTS = PORTFOLIO_PROJECTS[:cultural].select { |p| p[:tag] == :an_audition }.freeze
 
   # value, suffix, key under home.company.stats
-  AN_AUDITION_STATS = [[5000, "+", :candidates], [10, "", :sessions], [5, "", :organisations], [15, "min", :setup]].freeze
+  AN_AUDITION_STATS = [[5000, "+", :candidates], [10, "", :sessions], [6, "", :organisations], [15, "min", :setup]].freeze
 
   SKILLS_USING = %w[rails ruby javascript html5 css3 bootstrap sass git github postgresql salesforce canva figma].freeze
   SKILLS_LEARNING = %w[java angular php].freeze
